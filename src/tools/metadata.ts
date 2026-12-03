@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { importlyRequest } from '../client.js'
 import { submitGuidance, statusText } from './import.js'
 import { READ_ONLY, PAID_JOB, type ToolDef } from './types.js'
 
@@ -17,13 +16,13 @@ export const metadataTools: ToolDef[] = [
     title: 'Get full media metadata',
     annotations: PAID_JOB,
     description:
-      'Extract full metadata for a video/audio URL (title, description, duration, uploader, formats, thumbnails, view counts) without downloading the media. ' +
+      'Extract full metadata for a video/audio URL (title, description, duration, uploader, thumbnails, view counts, and downloadOptions: the file and cost of each videoQuality/audioQuality import_media takes) without downloading the media. ' +
       'Works on YouTube, TikTok, X, and 1000+ sites. Async: poll check_metadata with the returned jobId. ' +
       'For just title/duration/thumbnail, prefer the faster get_basic_metadata. ' +
       'Runs the same job as POST /metadata in the REST API; to build metadata lookups into the user\'s app, call get_integration_guide.',
     inputSchema: urlInput,
-    handler: async (args) => {
-      const data = await importlyRequest('/metadata', { method: 'POST', body: args }) as { jobId?: string }
+    handler: async (args, api) => {
+      const data = await api.request('/metadata', { method: 'POST', body: args }) as { jobId?: string }
       return submitGuidance('check_metadata', data)
     }
   },
@@ -33,8 +32,8 @@ export const metadataTools: ToolDef[] = [
     annotations: READ_ONLY,
     description: 'Check the status of a get_metadata job. Returns the full metadata object once completed.',
     inputSchema: jobIdInput('get_metadata'),
-    handler: async (args) => {
-      const data = await importlyRequest('/metadata/status', { query: { id: String(args.jobId) } }) as { status?: string }
+    handler: async (args, api) => {
+      const data = await api.request('/metadata/status', { query: { id: String(args.jobId) } }) as { status?: string }
       return statusText('check_metadata', data)
     }
   },
@@ -47,8 +46,8 @@ export const metadataTools: ToolDef[] = [
       'Cheaper and quicker than get_metadata — use this to identify or validate a media URL before importing or transcribing it. ' +
       'Async: poll check_basic_metadata with the returned jobId.',
     inputSchema: urlInput,
-    handler: async (args) => {
-      const data = await importlyRequest('/metadata/basic', { method: 'POST', body: args }) as { jobId?: string }
+    handler: async (args, api) => {
+      const data = await api.request('/metadata/basic', { method: 'POST', body: args }) as { jobId?: string }
       return submitGuidance('check_basic_metadata', data)
     }
   },
@@ -58,8 +57,8 @@ export const metadataTools: ToolDef[] = [
     annotations: READ_ONLY,
     description: 'Check the status of a get_basic_metadata job. Returns title, duration, and thumbnail once completed.',
     inputSchema: jobIdInput('get_basic_metadata'),
-    handler: async (args) => {
-      const data = await importlyRequest('/metadata/basic/status', { query: { id: String(args.jobId) } }) as { status?: string }
+    handler: async (args, api) => {
+      const data = await api.request('/metadata/basic/status', { query: { id: String(args.jobId) } }) as { status?: string }
       return statusText('check_basic_metadata', data)
     }
   }

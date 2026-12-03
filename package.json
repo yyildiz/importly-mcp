@@ -1,6 +1,6 @@
 {
   "name": "importly-mcp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "mcpName": "io.importly/importly-mcp",
   "description": "MCP server for Importly: turn any video or audio link into files, transcripts and metadata for your app. Your AI agent can build it in over MCP.",
   "license": "MIT",
@@ -41,8 +41,8 @@
   },
   "homepage": "https://www.importly.io/?utm_source=mcp&utm_medium=integration&utm_campaign=npm",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
-    "zod": "^4.4.3"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

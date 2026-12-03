@@ -1,8 +1,14 @@
-// Prices the tool descriptions quote. Mirrors the hosted server
+// Every price the API charges, in dollars. Mirrors the hosted server
 // (import-dev workers/src/services/prices.ts); update both together.
 export const PRICES = {
-  captionTranscript: 0.003,
-  houseTranscriptionPerMinute: 0.01
+  dollarsPerMb: 0.002,              // downloads, on ingress bytes, ceil to whole MB (~$2.05/GB)
+  minimumImport: 0.01,
+  metadataCall: 0.003,              // full and basic metadata
+  priceCheck: 0.003,                // an import turned down up front for maxCostDollars (#203)
+  collectionPage: 0.003,            // one page of a collection's items, POST /collection (#506)
+  captionTranscript: 0.003,         // the video's own captions
+  houseTranscriptionPerMinute: 0.01, // provider "importly"
+  minimumTranscription: 0.01
 } as const
 
 const atLeastACent = new Intl.NumberFormat('en-US', {
